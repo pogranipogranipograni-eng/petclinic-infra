@@ -13,3 +13,4 @@ Copy [`0000-template.md`](./0000-template.md) when creating a new record.
 | ADR | Title | Status |
 |-----|-------|--------|
 | [0001](./0001-git-flow-dev-and-main.md) | GitHub Flow — `main` and `feature/*` | Proposed |
+| [0006](./0006-central-elk-logs-via-s3.md) | Central ELK on homelab; logs from all clusters via S3 | Proposed |
