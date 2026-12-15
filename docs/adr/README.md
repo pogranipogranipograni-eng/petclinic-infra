@@ -13,3 +13,4 @@ Copy [`0000-template.md`](./0000-template.md) when creating a new record.
 | ADR | Title | Status |
 |-----|-------|--------|
 | [0001](./0001-git-flow-dev-and-main.md) | GitHub Flow — `main` and `feature/*` | Proposed |
+| [0002](./0002-record-architecture-decisions.md) | Record architecture decisions | Proposed |
