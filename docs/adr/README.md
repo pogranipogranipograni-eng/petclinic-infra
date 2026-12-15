@@ -13,3 +13,4 @@ Copy [`0000-template.md`](./0000-template.md) when creating a new record.
 | ADR | Title | Status |
 |-----|-------|--------|
 | [0001](./0001-git-flow-dev-and-main.md) | GitHub Flow — `main` and `feature/*` | Proposed |
+| [0005](./0005-aws-prod-eks-mysql-on-ec2-ebs.md) | AWS prod — EKS and MySQL on EC2 with EBS | Proposed |
