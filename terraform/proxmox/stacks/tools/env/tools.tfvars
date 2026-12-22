@@ -1,0 +1,16 @@
+# Jenkins VM on the tools Proxmox host.
+# Change the endpoint if Jenkins should live on the other server.
+proxmox_endpoint = "https://192.168.8.20:8006/"
+proxmox_insecure = true
+
+proxmox_node     = "pve"
+template_vm_id   = 9000
+network_bridge   = "vmbr0"
+datastore_id     = "local-lvm"
+vm_agent_enabled = false
+
+vm_id        = 100
+vm_name      = "jenkins"
+vm_cpu_cores = 2
+vm_memory_mb = 4096
+vm_disk_gb   = 40

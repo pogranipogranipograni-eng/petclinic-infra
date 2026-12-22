@@ -21,4 +21,14 @@ export TF_VAR_proxmox_api_token='terraform@pve!provider=SECRET'
 Replace `SECRET` with the token secret from that host. Terraform reads `TF_VAR_proxmox_api_token` as the variable `proxmox_api_token`.
 
 The k3s stack lives in `terraform/proxmox/stacks/k3s/`.  
-Pass environment values with `-var-file=env/common.tfvars -var-file=env/test.tfvars` (or `staging` / `prod`).
+Each environment has its own state file under `state/`. Do not commit state files.
+
+From `terraform/`, use Just to init the right state and run Terraform:
+
+```bash
+cd terraform
+just plan test
+just apply test
+```
+
+Same for `staging` and `prod`. Export `TF_VAR_proxmox_api_token` before these commands.

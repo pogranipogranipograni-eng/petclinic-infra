@@ -1,0 +1,46 @@
+# Run from terraform/:  just plan test
+# Token must already be exported: TF_VAR_proxmox_api_token
+
+k3s_dir := "proxmox/stacks/k3s"
+tools_dir := "proxmox/stacks/tools"
+
+default:
+    @just --list
+
+init env:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "{{env}}" in
+      test|staging|prod) ;;
+      *) echo "env must be test, staging, or prod"; exit 1 ;;
+    esac
+    cd "{{k3s_dir}}"
+    terraform init -reconfigure -backend-config="path=state/{{env}}.tfstate"
+
+plan env: (init env)
+    cd "{{k3s_dir}}" && terraform plan \
+      -var-file=env/common.tfvars \
+      -var-file=env/{{env}}.tfvars
+
+apply env: (init env)
+    cd "{{k3s_dir}}" && terraform apply \
+      -var-file=env/common.tfvars \
+      -var-file=env/{{env}}.tfvars
+
+destroy env: (init env)
+    cd "{{k3s_dir}}" && terraform destroy \
+      -var-file=env/common.tfvars \
+      -var-file=env/{{env}}.tfvars
+
+tools-init:
+    cd "{{tools_dir}}" && terraform init -reconfigure -backend-config="path=state/tools.tfstate"
+
+tools-plan: tools-init
+    cd "{{tools_dir}}" && terraform plan -var-file=env/tools.tfvars
+
+tools-apply: tools-init
+    cd "{{tools_dir}}" && terraform apply -var-file=env/tools.tfvars
+
+tools-destroy: tools-init
+    cd "{{tools_dir}}" && terraform destroy -var-file=env/tools.tfvars
+

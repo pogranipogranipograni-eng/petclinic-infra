@@ -24,3 +24,39 @@ variable "proxmox_insecure" {
   type        = bool
   default     = false
 }
+
+variable "proxmox_node" {
+  description = "Proxmox node name that hosts the template and the new VM."
+  type        = string
+}
+
+variable "template_vm_id" {
+  description = "VMID of the Debian template to clone."
+  type        = number
+}
+
+variable "network_bridge" {
+  description = "Proxmox bridge for the VM NIC, e.g. vmbr0."
+  type        = string
+}
+
+variable "vm_id" {
+  description = "VMID of the cloned VM. Must be unique on the Proxmox host."
+  type        = number
+}
+
+variable "vm_cpu_cores" {
+  description = "Number of CPU cores for the VM."
+  type        = number
+}
+
+variable "vm_memory_mb" {
+  description = "Dedicated RAM for the VM in megabytes."
+  type        = number
+}
+
+variable "vm_agent_enabled" {
+  description = "Enable QEMU guest agent. Set true only if the template has the agent installed and running."
+  type        = bool
+  default     = false
+}
