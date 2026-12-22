@@ -1,0 +1,7 @@
+# Run from ansible/
+
+default:
+    @just --list
+
+ssh:
+    ssh ubuntu@192.168.8.246

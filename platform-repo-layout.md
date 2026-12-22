@@ -37,23 +37,29 @@ petclinic-infra/
 │   └── .tflint.hcl
 │
 ├── ansible/
-│   ├── ansible.cfg
-│   ├── inventories/
-│   │   ├── homelab/
+│   ├── proxmox/
+│   │   ├── ansible.cfg
+│   │   ├── inventories/
 │   │   │   ├── hosts.yml        # jenkins, elk, k3s-test, k3s-staging
 │   │   │   └── group_vars/
-│   │   └── aws/                 # optional: bastion after TF
-│   ├── roles/
-│   │   ├── k3s/
-│   │   ├── elk/
-│   │   ├── jenkins/
-│   │   └── common/
-│   ├── playbooks/
-│   │   ├── site-k3s-test.yml
-│   │   ├── site-k3s-staging.yml
-│   │   ├── site-elk.yml
-│   │   └── site-jenkins.yml
-│   └── collections/requirements.yml
+│   │   ├── roles/
+│   │   │   ├── k3s/
+│   │   │   ├── elk/
+│   │   │   ├── jenkins/
+│   │   │   └── common/
+│   │   └── playbooks/
+│   │       ├── site-tools.yml
+│   │       ├── site-k3s-test.yml
+│   │       ├── site-k3s-staging.yml
+│   │       └── site-k3s-prod.yml
+│   └── aws/
+│       ├── ansible.cfg
+│       ├── inventories/
+│       │   └── aws/
+│       │       └── hosts.yml
+│       ├── roles/
+│       └── playbooks/
+│           └── site-mysql-ec2.yml
 │
 ├── helm/
 │   ├── petclinic/
@@ -103,29 +109,4 @@ petclinic-infra/
 | Module | In this repo |
 |--------|--------------|
 | Application (Java, images) | **no** — separate application repo |
-| Infrastructure | `terraform/`, `ansible/` |
-| Observability | `helm/fluent-bit`, `helm/kube-prometheus-stack`, `monitoring/`, `elk/` role |
-| CI/CD | `jenkins/`, `.github/workflows/` |
-
----
-
-## Local — disable observability in `docker compose` (application repo)
-
-Petclinic core (config, discovery, gateway, business services) can stay running.
-
-```bash
-cd ~/devopsKurs/projects/spring-petclinic-microservices
-
-docker compose stop \
-  tracing-server \
-  admin-server \
-  grafana-server \
-  prometheus-server \
-  genai-service
-```
-
-Verify:
-
-```bash
-docker compose ps
-```
+|

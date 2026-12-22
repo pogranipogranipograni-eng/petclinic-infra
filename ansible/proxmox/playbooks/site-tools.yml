@@ -1,0 +1,6 @@
+---
+- name: Configure tools hosts
+  hosts: tools
+  become: true
+  roles:
+    - jenkins
