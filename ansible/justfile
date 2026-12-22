@@ -5,3 +5,6 @@ default:
 
 ssh:
     ssh ubuntu@192.168.8.246
+
+tools:
+    cd proxmox && ansible-playbook playbooks/site-tools.yml
