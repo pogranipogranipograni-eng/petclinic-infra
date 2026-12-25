@@ -4,19 +4,59 @@
     update_cache: true
     cache_valid_time: 3600
 
-- name: Install Java for Jenkins
-  ansible.builtin.apt:
-    name: "{{ jenkins_java_package }}"
-    state: present
-
 - name: Ensure apt keyrings directory exists
   ansible.builtin.file:
     path: /etc/apt/keyrings
     state: directory
     mode: "0755"
 
+# --- OpenJDK 21 (Ubuntu) ---
+- name: Install Java for Jenkins
+  ansible.builtin.apt:
+    name: "{{ jenkins_java_package }}"
+    state: present
+
+# --- Jenkins apt ---
 - name: Download Jenkins apt repository key
   ansible.builtin.get_url:
     url: "{{ jenkins_key_url }}"
     dest: "{{ jenkins_keyring_path }}"
     mode: "0644"
+
+- name: Add Jenkins apt repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by={{ jenkins_keyring_path }}] {{ jenkins_repo_url }} binary/"
+    filename: jenkins
+    state: present
+  register: jenkins_repo
+
+- name: Update apt cache after adding Jenkins repository
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: jenkins_repo.changed
+
+- name: Install Jenkins
+  ansible.builtin.apt:
+    name: "{{ jenkins_package }}"
+    state: present
+
+# --- Jenkins service ---
+- name: Set Jenkins JAVA_HOME
+  ansible.builtin.lineinfile:
+    path: /etc/default/jenkins
+    regexp: '^#?JAVA_HOME='
+    line: 'JAVA_HOME={{ jenkins_java_home }}'
+  register: jenkins_java_home_config
+
+- name: Restart Jenkins after JAVA_HOME change
+  ansible.builtin.systemd:
+    name: jenkins
+    state: restarted
+  when: jenkins_java_home_config.changed
+
+- name: Enable and start Jenkins
+  ansible.builtin.systemd:
+    name: jenkins
+    enabled: true
+    state: started
