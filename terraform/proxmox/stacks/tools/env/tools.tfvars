@@ -4,10 +4,13 @@ proxmox_endpoint = "https://192.168.8.20:8006/"
 proxmox_insecure = true
 
 proxmox_node     = "pve"
-template_vm_id   = 9000
+template_vm_id   = 9001
 network_bridge   = "vmbr0"
 datastore_id     = "local-lvm"
 vm_agent_enabled = false
+
+vm_autostart_on_host_boot = true
+vm_powered_on             = true
 
 vm_id        = 100
 vm_name      = "jenkins"
