@@ -1,10 +1,14 @@
 # Run from ansible/
+# IP/user tylko w proxmox/inventories/hosts.yml (host jenkins)
+
+jenkins_ip := `awk '/ansible_host:/{print $2; exit}' proxmox/inventories/hosts.yml`
+jenkins_user := `awk '/ansible_user:/{print $2; exit}' proxmox/inventories/hosts.yml`
 
 default:
     @just --list
 
 ssh:
-    ssh ubuntu@192.168.8.246
+    ssh {{jenkins_user}}@{{jenkins_ip}}
 
 tools:
     cd proxmox && ansible-playbook playbooks/site-tools.yml
