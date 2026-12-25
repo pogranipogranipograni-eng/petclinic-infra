@@ -9,7 +9,7 @@ The token ID is different on each Proxmox host. Use the pattern that matches the
 Host `192.168.8.20`:
 
 ```bash
-export TF_VAR_proxmox_api_token='terraform@pve!terraform=SECRET'
+export TF_VAR_proxmox_api_token='terraform@pve!terraform=3a388b21-1f70-4351-909b-105f5e20f604'
 ```
 
 Host `192.168.8.21`:
