@@ -29,4 +29,7 @@ resource "proxmox_virtual_environment_vm" "jenkins" {
   network_device {
     bridge = var.network_bridge
   }
+
+  on_boot = var.vm_autostart_on_host_boot
+  started = var.vm_powered_on
 }

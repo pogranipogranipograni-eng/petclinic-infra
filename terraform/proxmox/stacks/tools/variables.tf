@@ -65,3 +65,15 @@ variable "vm_agent_enabled" {
   type        = bool
   default     = false
 }
+
+variable "vm_autostart_on_host_boot" {
+  description = "Start this VM automatically when the Proxmox node boots (GUI: Start at boot)."
+  type        = bool
+  default     = true
+}
+
+variable "vm_powered_on" {
+  description = "Keep the VM running; terraform apply starts it if it is stopped."
+  type        = bool
+  default     = true
+}
