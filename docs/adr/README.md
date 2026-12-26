@@ -15,3 +15,4 @@ Copy [`0000-template.md`](./0000-template.md) when creating a new record.
 | [0001](./0001-git-flow-dev-and-main.md) | GitHub Flow — `main` and `feature/*` | Proposed |
 | [0002](./0002-record-architecture-decisions.md) | Record architecture decisions | Proposed |
 | [0003](./0003-two-repositories-application-and-platform.md) | Two repositories — application and platform | Proposed |
+| [0004](./0004-use-ansible-vault-for-secrets.md) | Use Ansible Vault for platform secrets in Ansible | Proposed |
