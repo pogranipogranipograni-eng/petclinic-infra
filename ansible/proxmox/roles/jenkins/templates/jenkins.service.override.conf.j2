@@ -1,0 +1,4 @@
+[Service]
+Environment="JAVA_HOME={{ jenkins_java_home }}"
+Environment="JAVA_OPTS=-Djava.awt.headless=true -Djenkins.install.runSetupWizard=false -Dcasc.jenkins.config={{ jenkins_casc_dir }}/jenkins.yaml"
+Environment="CASC_JENKINS_CONFIG={{ jenkins_casc_dir }}/jenkins.yaml"

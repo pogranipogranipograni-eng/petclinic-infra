@@ -42,18 +42,42 @@
     state: present
 
 # --- Jenkins service ---
-- name: Set Jenkins JAVA_HOME
-  ansible.builtin.lineinfile:
-    path: /etc/default/jenkins
-    regexp: '^#?JAVA_HOME='
-    line: 'JAVA_HOME={{ jenkins_java_home }}'
-  register: jenkins_java_home_config
+# Current Jenkins packages start via systemd and ignore /etc/default/jenkins.
+- name: Ensure Jenkins systemd drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/jenkins.service.d
+    state: directory
+    mode: "0755"
 
-- name: Restart Jenkins after JAVA_HOME change
+- name: Configure Jenkins systemd environment
+  ansible.builtin.template:
+    src: jenkins.service.override.conf.j2
+    dest: /etc/systemd/system/jenkins.service.d/override.conf
+    mode: "0644"
+  register: jenkins_systemd_override
+
+- name: Reload systemd after Jenkins drop-in change
   ansible.builtin.systemd:
-    name: jenkins
-    state: restarted
-  when: jenkins_java_home_config.changed
+    daemon_reload: true
+  when: jenkins_systemd_override.changed
+
+# --- Jenkins Configuration as Code ---
+- name: Ensure Jenkins CASC directory exists
+  ansible.builtin.file:
+    path: "{{ jenkins_casc_dir }}"
+    state: directory
+    owner: jenkins
+    group: jenkins
+    mode: "0750"
+
+- name: Deploy Jenkins CASC configuration
+  ansible.builtin.template:
+    src: casc/jenkins.yaml.j2
+    dest: "{{ jenkins_casc_dir }}/jenkins.yaml"
+    owner: jenkins
+    group: jenkins
+    mode: "0640"
+  register: jenkins_casc_config
 
 - name: Enable and start Jenkins
   ansible.builtin.systemd:
@@ -98,3 +122,10 @@
     name: jenkins
     state: restarted
   when: not jenkins_casc_plugin.stat.exists
+
+- name: Restart Jenkins after CASC configuration
+  ansible.builtin.systemd:
+    name: jenkins
+    state: restarted
+    daemon_reload: true
+  when: jenkins_casc_config.changed or jenkins_systemd_override.changed
