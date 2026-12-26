@@ -12,3 +12,9 @@ jenkins_war: /usr/share/java/jenkins.war
 jenkins_plugin_manager_version: "2.17.0"
 jenkins_plugin_manager_url: "https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/{{ jenkins_plugin_manager_version }}/jenkins-plugin-manager-{{ jenkins_plugin_manager_version }}.jar"
 jenkins_plugin_manager_dest: /usr/local/lib/jenkins-plugin-manager.jar
+
+jenkins_casc_dir: /var/lib/jenkins/casc
+jenkins_admin_user: admin
+# Lab only: move to Ansible Vault later. Do not reuse this password outside the lab.
+jenkins_admin_password: "ChangeMe-Jenkins-Lab-1"
+jenkins_url: "http://{{ ansible_host }}:8080/"
