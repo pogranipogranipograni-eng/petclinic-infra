@@ -1,4 +1,14 @@
 ---
+- name: Prepare Ansible remote_tmp
+  hosts: tools
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Create remote_tmp owned by SSH user
+      ansible.builtin.raw: >-
+        mkdir -p /tmp/.ansible-ubuntu/tmp
+        && chmod 700 /tmp/.ansible-ubuntu/tmp
+
 - name: Configure tools hosts
   hosts: tools
   become: true
