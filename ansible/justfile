@@ -12,3 +12,10 @@ ssh:
 
 tools:
     cd proxmox && ansible-playbook playbooks/site-tools.yml
+
+# Requires ansible/.vault-password
+tools-vault-view:
+    cd proxmox && ansible-vault view inventories/group_vars/tools/tools_vault.yml
+
+tools-vault-edit:
+    cd proxmox && ansible-vault edit inventories/group_vars/tools/tools_vault.yml

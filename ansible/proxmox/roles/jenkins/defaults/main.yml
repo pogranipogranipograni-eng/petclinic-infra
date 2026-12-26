@@ -15,6 +15,4 @@ jenkins_plugin_manager_dest: /usr/local/lib/jenkins-plugin-manager.jar
 
 jenkins_casc_dir: /var/lib/jenkins/casc
 jenkins_admin_user: admin
-# Lab only: move to Ansible Vault later. Do not reuse this password outside the lab.
-jenkins_admin_password: "ChangeMe-Jenkins-Lab-1"
 jenkins_url: "http://{{ ansible_host }}:8080/"

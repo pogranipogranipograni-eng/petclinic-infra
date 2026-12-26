@@ -4,7 +4,7 @@ jenkins:
       allowsSignup: false
       users:
         - id: "{{ jenkins_admin_user }}"
-          password: "{{ jenkins_admin_password }}"
+          password: "{{ jenkins_admin_password | mandatory }}"
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
