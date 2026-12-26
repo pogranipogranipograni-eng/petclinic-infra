@@ -60,3 +60,41 @@
     name: jenkins
     enabled: true
     state: started
+
+# --- Jenkins plugins (CASC bootstrap) ---
+- name: Check if Configuration as Code plugin is installed
+  ansible.builtin.stat:
+    path: "{{ jenkins_home }}/plugins/configuration-as-code.jpi"
+  register: jenkins_casc_plugin
+
+- name: Download Jenkins plugin installation manager
+  ansible.builtin.get_url:
+    url: "{{ jenkins_plugin_manager_url }}"
+    dest: "{{ jenkins_plugin_manager_dest }}"
+    mode: "0644"
+  when: not jenkins_casc_plugin.stat.exists
+
+- name: Copy Jenkins plugin list
+  ansible.builtin.copy:
+    src: plugins.txt
+    dest: "{{ jenkins_home }}/plugins.txt"
+    owner: jenkins
+    group: jenkins
+    mode: "0644"
+
+- name: Install Jenkins plugins from plugins.txt
+  ansible.builtin.command:
+    cmd: >-
+      java -jar {{ jenkins_plugin_manager_dest }}
+      --war {{ jenkins_war }}
+      --plugin-file {{ jenkins_home }}/plugins.txt
+      --plugin-download-directory {{ jenkins_home }}/plugins
+  when: not jenkins_casc_plugin.stat.exists
+  register: jenkins_plugin_install
+  changed_when: true
+
+- name: Restart Jenkins after plugin installation
+  ansible.builtin.systemd:
+    name: jenkins
+    state: restarted
+  when: not jenkins_casc_plugin.stat.exists
