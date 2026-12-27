@@ -23,4 +23,17 @@ resource "proxmox_virtual_environment_vm" "k3s" {
   network_device {
     bridge = var.network_bridge
   }
+
+  initialization {
+    user_account {
+      username = var.vm_cloud_init_user
+      keys     = [trimspace(var.ssh_public_key)]
+    }
+
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+    }
+  }
 }

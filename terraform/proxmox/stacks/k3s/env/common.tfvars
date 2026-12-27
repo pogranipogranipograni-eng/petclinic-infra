@@ -9,3 +9,5 @@ vm_agent_enabled = false
 
 # Secret: do not commit. Use:
 #   export TF_VAR_proxmox_api_token='terraform@pve!provider=SECRET'
+# Lab: public key only — move to TF_VAR_ssh_public_key later.
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXtQJiEXot6mxjBzqlWYGKLWZUAqbiVJZ0BBODiNehP konradbartczak@onet.pl"
