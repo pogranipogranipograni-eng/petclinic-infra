@@ -20,6 +20,12 @@ export TF_VAR_proxmox_api_token='terraform@pve!provider=SECRET'
 
 Replace `SECRET` with the token secret from that host. Terraform reads `TF_VAR_proxmox_api_token` as the variable `proxmox_api_token`.
 
+## SSH / IP
+
+Public key: `ssh_public_key` in `k3s/env/common.tfvars` and `tools/env/tools.tfvars` (cloud-init → `ubuntu`). Log in with the matching private key. Template needs cloud-init.
+
+DHCP + `vm_agent_enabled = false` → no guest IP from Terraform; set `ansible_host` in Ansible by hand (or enable QEMU guest agent later).
+
 The k3s stack lives in `terraform/proxmox/stacks/k3s/`.  
 Each environment has its own state file under `state/`. Do not commit state files.
 
