@@ -17,3 +17,6 @@ vm_name      = "jenkins"
 vm_cpu_cores = 2
 vm_memory_mb = 4096
 vm_disk_gb   = 40
+
+# Lab: public key only — move to TF_VAR_ssh_public_key later.
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXtQJiEXot6mxjBzqlWYGKLWZUAqbiVJZ0BBODiNehP konradbartczak@onet.pl"

@@ -9,6 +9,17 @@ variable "proxmox_api_token" {
   sensitive   = true
 }
 
+variable "ssh_public_key" {
+  description = "SSH public key for cloud-init (authorized_keys). Set TF_VAR_ssh_public_key or -var; do not commit private keys."
+  type        = string
+}
+
+variable "vm_cloud_init_user" {
+  description = "Linux user cloud-init creates; must match ansible_user in Ansible inventory."
+  type        = string
+  default     = "ubuntu"
+}
+
 variable "proxmox_insecure" {
   description = "Skip TLS verify (homelab/self-signed only)."
   type        = bool
