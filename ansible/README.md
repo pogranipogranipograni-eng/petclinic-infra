@@ -12,9 +12,7 @@ just tools
 
 ## Jenkins
 
-UI: **http://192.168.8.201:8080**
-
-The address comes from `ansible_host` of the `jenkins` host in [`proxmox/inventories/hosts.yml`](./proxmox/inventories/hosts.yml). If the VM gets a different IP (DHCP), update that file and this link.
+IP, SSH and Ansible: only [`proxmox/inventories/hosts.yml`](./proxmox/inventories/hosts.yml) (`ansible_host` on host `jenkins`). UI: `http://<ansible_host>:8080` (e.g. `http://192.168.8.201:8080` while that IP is in inventory).
 
 Jenkins login: `jenkins_admin_user` from role defaults; password in vault (below).
 
