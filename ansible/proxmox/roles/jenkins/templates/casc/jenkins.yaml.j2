@@ -12,3 +12,9 @@ jenkins:
 unclassified:
   location:
     url: "{{ jenkins_url }}"
+
+jobs:
+  - script: |
+{% filter indent(6, first=True) %}
+{% include 'casc/pipeline-from-git-job-dsl.groovy.j2' %}
+{% endfilter %}

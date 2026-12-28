@@ -1,0 +1,20 @@
+pipelineJob('{{ jenkins_pipeline_job_name }}') {
+  description('Pipeline from SCM — Jenkinsfile in petclinic-infra')
+  definition {
+    cpsScm {
+      scm {
+        git {
+          remote {
+            url('{{ jenkins_git_repo_url }}')
+{% if jenkins_git_credentials_id | length > 0 %}
+            credentials('{{ jenkins_git_credentials_id }}')
+{% endif %}
+          }
+          branches('{{ jenkins_git_branches_spec }}')
+        }
+      }
+      scriptPath('{{ jenkins_git_script_path }}')
+      lightweight(true)
+    }
+  }
+}

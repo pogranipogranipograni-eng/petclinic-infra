@@ -14,7 +14,7 @@ just tools
 
 IP, SSH and Ansible: only [`proxmox/inventories/hosts.yml`](./proxmox/inventories/hosts.yml) (`ansible_host` on host `jenkins`). UI: `http://<ansible_host>:8080` (e.g. `http://192.168.8.201:8080` while that IP is in inventory).
 
-Jenkins login: `jenkins_admin_user` from role defaults; password in vault (below).
+Jenkins login: `jenkins_admin_user` from role defaults; password in vault (below). Job **`lab-from-git`** runs [`jenkins/Jenkinsfile`](../jenkins/Jenkinsfile) from Git (`jenkins_git_*` in role defaults). Push `Jenkinsfile` to `main` before Build; private repo needs `jenkins_git_credentials_id`.
 
 ## Ansible Vault
 

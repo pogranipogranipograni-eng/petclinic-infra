@@ -16,3 +16,11 @@ jenkins_plugin_manager_dest: /usr/local/lib/jenkins-plugin-manager.jar
 jenkins_casc_dir: /var/lib/jenkins/casc
 jenkins_admin_user: admin
 jenkins_url: "http://{{ ansible_host }}:8080/"
+
+# Pipeline job: clone repo and run Jenkinsfile (push Jenkinsfile to Git before first build)
+jenkins_pipeline_job_name: lab-from-git
+jenkins_git_repo_url: https://github.com/pogranipogranipograni-eng/petclinic-infra.git
+jenkins_git_branches_spec: "*/main"
+jenkins_git_script_path: jenkins/Jenkinsfile
+# Private repo: create credential in Jenkins, set id here (empty = public clone)
+jenkins_git_credentials_id: ""

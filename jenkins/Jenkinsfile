@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  stages {
+    stage('From Git') {
+      steps {
+        echo 'Pipeline defined in jenkins/Jenkinsfile (petclinic-infra)'
+        sh 'git rev-parse --short HEAD && test -f jenkins/Jenkinsfile'
+      }
+    }
+  }
+}
